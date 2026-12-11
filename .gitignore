@@ -1,0 +1,4 @@
+# Ignore uploaded files in TP6 while keeping protection files
+TP6/uploads/*
+!TP6/uploads/.htaccess
+!TP6/uploads/index.php

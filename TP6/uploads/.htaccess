@@ -1,0 +1,23 @@
+# Désactiver toute exécution de scripts PHP/CGI et le listage dans le dossier uploads
+Options -Indexes -ExecCGI
+
+<IfModule php_module>
+    php_flag engine off
+</IfModule>
+
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
+
+<FilesMatch "\.(php|phtml|phar|php3|php4|php5|php7|php8|cgi|pl|py|sh|exe)$">
+    Require all denied
+</FilesMatch>
+
+# Les fichiers doivent être servis via download.php (en-têtes sécurisés)
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
